@@ -424,3 +424,5 @@ function getOpenAndCloseBraces(part) {
 * @param node The current segment node in the trie to populate.
 * @param onRoute Callback invoked for each route processed.
 */
+function parseSegments(defaultCaseSensitive, data, route, start, node, depth, onRoute) {
+	onRoute?.(route);
