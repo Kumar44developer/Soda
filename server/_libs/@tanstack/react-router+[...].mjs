@@ -426,3 +426,9 @@ function getOpenAndCloseBraces(part) {
 */
 function parseSegments(defaultCaseSensitive, data, route, start, node, depth, onRoute) {
 	onRoute?.(route);
+	let cursor = start;
+	{
+		const path = route.fullPath ?? route.from;
+		const length = path.length;
+		const caseSensitive = route.options?.caseSensitive ?? defaultCaseSensitive;
+		const parseParams = route.options?.params?.parse ?? route.options?.parseParams;
