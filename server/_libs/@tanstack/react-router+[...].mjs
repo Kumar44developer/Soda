@@ -432,3 +432,10 @@ function parseSegments(defaultCaseSensitive, data, route, start, node, depth, on
 		const length = path.length;
 		const caseSensitive = route.options?.caseSensitive ?? defaultCaseSensitive;
 		const parseParams = route.options?.params?.parse ?? route.options?.parseParams;
+		while (cursor < length) {
+			const segment = parseSegment(path, cursor, data);
+			let nextNode;
+			const start = cursor;
+			const end = segment[5];
+			cursor = end + 1;
+			depth++;
