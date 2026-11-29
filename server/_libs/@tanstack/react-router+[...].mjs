@@ -445,3 +445,11 @@ function parseSegments(defaultCaseSensitive, data, route, start, node, depth, on
 					if (caseSensitive) {
 						const existingNode = node.static?.get(value);
 						if (existingNode) nextNode = existingNode;
+						else {
+							node.static ??= /* @__PURE__ */ new Map();
+							const next = createStaticNode(route.fullPath ?? route.from);
+							next.parent = node;
+							next.depth = depth;
+							nextNode = next;
+							node.static.set(value, next);
+						}
