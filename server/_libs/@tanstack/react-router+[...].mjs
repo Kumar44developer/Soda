@@ -530,3 +530,13 @@ function parseSegments(defaultCaseSensitive, data, route, start, node, depth, on
 			node.pathless.push(pathlessNode);
 			node = pathlessNode;
 		}
+		const isLeaf = (route.path || !route.children) && !route.isRoot;
+		if (isLeaf && path.endsWith("/")) {
+			const indexNode = createStaticNode(route.fullPath ?? route.from);
+			indexNode.kind = SEGMENT_TYPE_INDEX;
+			indexNode.parent = node;
+			depth++;
+			indexNode.depth = depth;
+			node.index = indexNode;
+			node = indexNode;
+		}
