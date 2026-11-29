@@ -439,3 +439,9 @@ function parseSegments(defaultCaseSensitive, data, route, start, node, depth, on
 			const end = segment[5];
 			cursor = end + 1;
 			depth++;
+			switch (segment[0]) {
+				case 0: {
+					const value = path.substring(segment[2], segment[3]);
+					if (caseSensitive) {
+						const existingNode = node.static?.get(value);
+						if (existingNode) nextNode = existingNode;
