@@ -561,3 +561,11 @@ function sortDynamic(a, b) {
 		if (a.suffix.endsWith(b.suffix)) return -1;
 		if (b.suffix.endsWith(a.suffix)) return 1;
 	}
+	if (a.prefix && !b.prefix) return -1;
+	if (!a.prefix && b.prefix) return 1;
+	if (a.suffix && !b.suffix) return -1;
+	if (!a.suffix && b.suffix) return 1;
+	if (a.caseSensitive && !b.caseSensitive) return -1;
+	if (!a.caseSensitive && b.caseSensitive) return 1;
+	return 0;
+}
