@@ -582,3 +582,8 @@ function sortTreeNodes(node) {
 		node.optional.sort(sortDynamic);
 		for (const child of node.optional) sortTreeNodes(child);
 	}
+	if (node.wildcard?.length) {
+		node.wildcard.sort(sortDynamic);
+		for (const child of node.wildcard) sortTreeNodes(child);
+	}
+}
