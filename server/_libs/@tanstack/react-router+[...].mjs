@@ -605,3 +605,7 @@ function createStaticNode(fullPath) {
 		priority: 0
 	};
 }
+/**
+* Keys must be declared in the same order as in `SegmentNode` type,
+* to ensure they are represented as the same object class in the engine.
+*/
