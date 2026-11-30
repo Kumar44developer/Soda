@@ -630,3 +630,11 @@ function createDynamicNode(kind, fullPath, caseSensitive, prefix, suffix) {
 		suffix
 	};
 }
+function processRouteMasks(routeList, processedTree) {
+	const segmentTree = createStaticNode("/");
+	const data = /* @__PURE__ */ new Uint16Array(6);
+	for (const route of routeList) parseSegments(false, data, route, 1, segmentTree, 0);
+	sortTreeNodes(segmentTree);
+	processedTree.masksTree = segmentTree;
+	processedTree.flatCache = createLRUCache(1e3);
+}
