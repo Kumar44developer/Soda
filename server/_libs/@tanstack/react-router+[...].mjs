@@ -587,3 +587,21 @@ function sortTreeNodes(node) {
 		for (const child of node.wildcard) sortTreeNodes(child);
 	}
 }
+function createStaticNode(fullPath) {
+	return {
+		kind: 0,
+		depth: 0,
+		pathless: null,
+		index: null,
+		static: null,
+		staticInsensitive: null,
+		dynamic: null,
+		optional: null,
+		wildcard: null,
+		route: null,
+		fullPath,
+		parent: null,
+		parse: null,
+		priority: 0
+	};
+}
