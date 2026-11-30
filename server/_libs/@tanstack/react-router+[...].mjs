@@ -638,3 +638,14 @@ function processRouteMasks(routeList, processedTree) {
 	processedTree.masksTree = segmentTree;
 	processedTree.flatCache = createLRUCache(1e3);
 }
+/**
+* Take an arbitrary list of routes, create a tree from them (if it hasn't been created already), and match a path against it.
+*/
+function findFlatMatch(path, processedTree) {
+	path ||= "/";
+	const cached = processedTree.flatCache.get(path);
+	if (cached) return cached;
+	const result = findMatch(path, processedTree.masksTree);
+	processedTree.flatCache.set(path, result);
+	return result;
+}
