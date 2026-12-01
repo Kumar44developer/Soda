@@ -670,3 +670,9 @@ function findRouteMatch(path, processedTree, fuzzy = false) {
 	if (cached !== void 0) return cached;
 	path ||= "/";
 	let result;
+	try {
+		result = findMatch(path, processedTree.segmentTree, fuzzy);
+	} catch (err) {
+		if (err instanceof URIError) result = null;
+		else throw err;
+	}
