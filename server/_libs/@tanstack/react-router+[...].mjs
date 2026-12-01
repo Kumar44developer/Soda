@@ -684,3 +684,7 @@ function findRouteMatch(path, processedTree, fuzzy = false) {
 function trimPathRight$1(path) {
 	return path === "/" ? path : path.replace(/\/{1,}$/, "");
 }
+/**
+* Processes a route tree into a segment trie for efficient path matching.
+* Also builds lookup maps for routes by ID and by trimmed full path.
+*/
