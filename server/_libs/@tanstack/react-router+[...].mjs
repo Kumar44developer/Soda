@@ -676,3 +676,7 @@ function findRouteMatch(path, processedTree, fuzzy = false) {
 		if (err instanceof URIError) result = null;
 		else throw err;
 	}
+	if (result) result.branch = buildRouteBranch(result.route);
+	processedTree.matchCache.set(key, result);
+	return result;
+}
