@@ -664,3 +664,9 @@ function findSingleMatch(from, caseSensitive, fuzzy, path, processedTree) {
 	}
 	return findMatch(path, tree, fuzzy);
 }
+function findRouteMatch(path, processedTree, fuzzy = false) {
+	const key = fuzzy ? path : `nofuzz\0${path}`;
+	const cached = processedTree.matchCache.get(key);
+	if (cached !== void 0) return cached;
+	path ||= "/";
+	let result;
