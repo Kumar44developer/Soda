@@ -680,3 +680,7 @@ function findRouteMatch(path, processedTree, fuzzy = false) {
 	processedTree.matchCache.set(key, result);
 	return result;
 }
+/** Trim trailing slashes (except preserving root '/'). */
+function trimPathRight$1(path) {
+	return path === "/" ? path : path.replace(/\/{1,}$/, "");
+}
