@@ -698,3 +698,9 @@ function processRouteTree(routeTree, caseSensitive = false, initRoute) {
 		initRoute?.(route, index);
 		if (route.id in routesById) invariant();
 		routesById[route.id] = route;
+		if (index !== 0 && route.path) {
+			const trimmedFullPath = trimPathRight$1(route.fullPath);
+			if (!routesByPath[trimmedFullPath] || route.fullPath.endsWith("/")) routesByPath[trimmedFullPath] = route;
+		}
+		index++;
+	});
