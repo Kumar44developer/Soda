@@ -694,3 +694,7 @@ function processRouteTree(routeTree, caseSensitive = false, initRoute) {
 	const routesById = {};
 	const routesByPath = {};
 	let index = 0;
+	parseSegments(caseSensitive, data, routeTree, 1, segmentTree, 0, (route) => {
+		initRoute?.(route, index);
+		if (route.id in routesById) invariant();
+		routesById[route.id] = route;
