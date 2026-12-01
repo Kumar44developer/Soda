@@ -688,3 +688,9 @@ function trimPathRight$1(path) {
 * Processes a route tree into a segment trie for efficient path matching.
 * Also builds lookup maps for routes by ID and by trimmed full path.
 */
+function processRouteTree(routeTree, caseSensitive = false, initRoute) {
+	const segmentTree = createStaticNode(routeTree.fullPath);
+	const data = /* @__PURE__ */ new Uint16Array(6);
+	const routesById = {};
+	const routesByPath = {};
+	let index = 0;
