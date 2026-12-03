@@ -704,3 +704,16 @@ function processRouteTree(routeTree, caseSensitive = false, initRoute) {
 		}
 		index++;
 	});
+	sortTreeNodes(segmentTree);
+	return {
+		processedTree: {
+			segmentTree,
+			singleCache: createLRUCache(1e3),
+			matchCache: createLRUCache(1e3),
+			flatCache: null,
+			masksTree: null
+		},
+		routesById,
+		routesByPath
+	};
+}
