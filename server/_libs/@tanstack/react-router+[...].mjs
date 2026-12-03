@@ -758,3 +758,7 @@ function extractParams(path, parts, leaf) {
 		const part = parts[partIndex];
 		const currentPathIndex = pathIndex;
 		if (part) pathIndex += part.length;
+		if (node.kind === 1) {
+			nodeParts ??= leaf.node.fullPath.split("/");
+			const nodePart = nodeParts[segmentCount];
+			const preLength = node.prefix?.length ?? 0;
