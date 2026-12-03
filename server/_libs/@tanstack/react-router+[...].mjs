@@ -808,3 +808,6 @@ function buildRouteBranch(route) {
 		route = route.parentRoute;
 		list.push(route);
 	}
+	list.reverse();
+	return list;
+}
