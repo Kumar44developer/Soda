@@ -741,3 +741,8 @@ function extractParams(path, parts, leaf) {
 	/** which segment of the path we're currently processing */
 	let partIndex = leaf.extract?.part ?? 0;
 	/** which node of the route tree branch we're currently processing */
+	let nodeIndex = leaf.extract?.node ?? 0;
+	/** index of the 1st character of the segment we're processing in the path string */
+	let pathIndex = leaf.extract?.path ?? 0;
+	/** which fullPath segment we're currently processing */
+	let segmentCount = leaf.extract?.segment ?? 0;
