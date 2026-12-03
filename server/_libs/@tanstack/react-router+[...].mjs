@@ -727,3 +727,10 @@ function findMatch(path, segmentTree, fuzzy = false) {
 		rawParams
 	};
 }
+/**
+* This function is "resumable":
+* - the `leaf` input can contain `extract` and `rawParams` properties from a previous `extractParams` call
+* - the returned `state` can be passed back as `extract` in a future call to continue extracting params from where we left off
+*
+* Inputs are *not* mutated.
+*/
