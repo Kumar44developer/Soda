@@ -819,3 +819,8 @@ function buildBranch(node) {
 	} while (node);
 	return list;
 }
+function getNodeMatch(path, parts, segmentTree, fuzzy) {
+	if (path === "/" && segmentTree.index) return {
+		node: segmentTree.index,
+		skipped: 0
+	};
