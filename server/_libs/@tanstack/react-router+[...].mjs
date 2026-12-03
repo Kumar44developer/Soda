@@ -746,3 +746,12 @@ function extractParams(path, parts, leaf) {
 	let pathIndex = leaf.extract?.path ?? 0;
 	/** which fullPath segment we're currently processing */
 	let segmentCount = leaf.extract?.segment ?? 0;
+	for (; nodeIndex < list.length; partIndex++, nodeIndex++, pathIndex++, segmentCount++) {
+		const node = list[nodeIndex];
+		if (node.kind === SEGMENT_TYPE_INDEX) break;
+		if (node.kind === SEGMENT_TYPE_PATHLESS) {
+			segmentCount--;
+			partIndex--;
+			pathIndex--;
+			continue;
+		}
