@@ -811,3 +811,11 @@ function buildRouteBranch(route) {
 	list.reverse();
 	return list;
 }
+function buildBranch(node) {
+	const list = Array(node.depth + 1);
+	do {
+		list[node.depth] = node;
+		node = node.parent;
+	} while (node);
+	return list;
+}
