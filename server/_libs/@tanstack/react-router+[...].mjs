@@ -793,3 +793,12 @@ function extractParams(path, parts, leaf) {
 			break;
 		}
 	}
+	}
+	if (leaf.rawParams) Object.assign(rawParams, leaf.rawParams);
+	return [rawParams, {
+		part: partIndex,
+		node: nodeIndex,
+		path: pathIndex,
+		segment: segmentCount
+	}];
+}
