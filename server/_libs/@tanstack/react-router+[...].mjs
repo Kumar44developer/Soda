@@ -762,3 +762,8 @@ function extractParams(path, parts, leaf) {
 			nodeParts ??= leaf.node.fullPath.split("/");
 			const nodePart = nodeParts[segmentCount];
 			const preLength = node.prefix?.length ?? 0;
+			if (nodePart.charCodeAt(preLength) === 123) {
+				const sufLength = node.suffix?.length ?? 0;
+				const name = nodePart.substring(preLength + 2, nodePart.length - sufLength - 1);
+				const value = part.substring(preLength, part.length - sufLength);
+				rawParams[name] = decodeURIComponent(value);
