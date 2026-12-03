@@ -734,3 +734,10 @@ function findMatch(path, segmentTree, fuzzy = false) {
 *
 * Inputs are *not* mutated.
 */
+function extractParams(path, parts, leaf) {
+	const list = buildBranch(leaf.node);
+	let nodeParts = null;
+	const rawParams = Object.create(null);
+	/** which segment of the path we're currently processing */
+	let partIndex = leaf.extract?.part ?? 0;
+	/** which node of the route tree branch we're currently processing */
