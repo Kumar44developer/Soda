@@ -802,3 +802,9 @@ function extractParams(path, parts, leaf) {
 		segment: segmentCount
 	}];
 }
+function buildRouteBranch(route) {
+	const list = [route];
+	while (route.parentRoute) {
+		route = route.parentRoute;
+		list.push(route);
+	}
