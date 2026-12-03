@@ -755,3 +755,6 @@ function extractParams(path, parts, leaf) {
 			pathIndex--;
 			continue;
 		}
+		const part = parts[partIndex];
+		const currentPathIndex = pathIndex;
+		if (part) pathIndex += part.length;
