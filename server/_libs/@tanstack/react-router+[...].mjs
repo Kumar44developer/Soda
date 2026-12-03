@@ -771,3 +771,9 @@ function extractParams(path, parts, leaf) {
 				const name = nodePart.substring(1);
 				rawParams[name] = decodeURIComponent(part);
 			}
+		} else if (node.kind === 3) {
+			if (leaf.skipped & 1 << nodeIndex) {
+				partIndex--;
+				pathIndex = currentPathIndex - 1;
+				continue;
+			}
