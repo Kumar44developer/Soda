@@ -889,3 +889,15 @@ function getNodeMatch(path, parts, segmentTree, fuzzy) {
 				const end = parts.slice(index).join("/").slice(-suffix.length);
 				if ((segment.caseSensitive ? end : end.toLowerCase()) !== suffix) continue;
 			}
+			stack.push({
+				node: segment,
+				index: partsLength,
+				skipped,
+				depth: depth + 1,
+				statics,
+				dynamics,
+				optionals,
+				extract,
+				rawParams
+			});
+		}
