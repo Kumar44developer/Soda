@@ -824,3 +824,7 @@ function getNodeMatch(path, parts, segmentTree, fuzzy) {
 		node: segmentTree.index,
 		skipped: 0
 	};
+	const trailingSlash = !last(parts);
+	const pathIsIndex = trailingSlash && path !== "/";
+	const partsLength = parts.length - (trailingSlash ? 1 : 0);
+	const stack = [{
