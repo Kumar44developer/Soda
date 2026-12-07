@@ -839,3 +839,6 @@ function getNodeMatch(path, parts, segmentTree, fuzzy) {
 	let bestFuzzy = null;
 	let bestMatch = null;
 	while (stack.length) {
+		const frame = stack.pop();
+		const { node, index, skipped, depth, statics, dynamics, optionals } = frame;
+		let { extract, rawParams } = frame;
