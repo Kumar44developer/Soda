@@ -947,3 +947,15 @@ function getNodeMatch(path, parts, segmentTree, fuzzy) {
 				if (prefix && !casePart.startsWith(prefix)) continue;
 				if (suffix && !casePart.endsWith(suffix)) continue;
 			}
+			stack.push({
+				node: segment,
+				index: index + 1,
+				skipped,
+				depth: depth + 1,
+				statics,
+				dynamics: dynamics + segmentScore(partsLength, index),
+				optionals,
+				extract,
+				rawParams
+			});
+		}
