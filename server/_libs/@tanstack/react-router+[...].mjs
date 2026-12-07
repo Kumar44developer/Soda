@@ -877,3 +877,10 @@ function getNodeMatch(path, parts, segmentTree, fuzzy) {
 				if (isFrameMoreSpecific(bestMatch, indexFrame)) bestMatch = indexFrame;
 			}
 		}
+		if (node.wildcard) for (let i = node.wildcard.length - 1; i >= 0; i--) {
+			const segment = node.wildcard[i];
+			const { prefix, suffix } = segment;
+			if (prefix) {
+				if (isBeyondPath) continue;
+				if (!(segment.caseSensitive ? part : lowerPart ??= part.toLowerCase()).startsWith(prefix)) continue;
+			}
