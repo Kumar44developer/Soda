@@ -926,3 +926,16 @@ function getNodeMatch(path, parts, segmentTree, fuzzy) {
 					if (prefix && !casePart.startsWith(prefix)) continue;
 					if (suffix && !casePart.endsWith(suffix)) continue;
 				}
+				stack.push({
+					node: segment,
+					index: index + 1,
+					skipped,
+					depth: nextDepth,
+					statics,
+					dynamics,
+					optionals: optionals + segmentScore(partsLength, index),
+					extract,
+					rawParams
+				});
+			}
+		}
