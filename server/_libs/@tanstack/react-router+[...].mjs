@@ -1030,3 +1030,11 @@ function validateParseParams(path, parts, frame) {
 	} catch {
 		return null;
 	}
+	frame.rawParams = rawParams;
+	frame.extract = state;
+	if (!frame.node.parse) return true;
+	try {
+		if (frame.node.parse(rawParams) === false) return null;
+	} catch {}
+	return true;
+}
