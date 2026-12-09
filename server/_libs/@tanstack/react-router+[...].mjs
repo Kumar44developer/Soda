@@ -1127,3 +1127,11 @@ function compileDecodeCharMap(pathParamsAllowedCharacters) {
 	const regex = new RegExp(pattern, "g");
 	return (encoded) => encoded.replace(regex, (match) => charMap.get(match) ?? match);
 }
+function encodeParam(key, params, decoder) {
+	const value = params[key];
+	if (typeof value !== "string") return value;
+	if (key === "_splat") {
+		if (/^[a-zA-Z0-9\-._~!/]*$/.test(value)) return value;
+		return value.split("/").map((segment) => encodePathParam(segment, decoder)).join("/");
+	} else return encodePathParam(value, decoder);
+}
