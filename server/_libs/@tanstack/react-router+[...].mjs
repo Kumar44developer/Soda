@@ -1050,3 +1050,7 @@ function joinPaths(paths) {
 		return val !== void 0;
 	}).join("/"));
 }
+/** Remove repeated slashes from a path string. */
+function cleanPath(path) {
+	return path.replace(/\/{2,}/g, "/");
+}
