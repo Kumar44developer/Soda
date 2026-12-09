@@ -1135,3 +1135,9 @@ function encodeParam(key, params, decoder) {
 		return value.split("/").map((segment) => encodePathParam(segment, decoder)).join("/");
 	} else return encodePathParam(value, decoder);
 }
+/**
+* Interpolate params and wildcards into a route path template.
+*
+* - Encodes params safely (configurable allowed characters)
+* - Supports `{-$optional}` segments, `{prefix{$id}suffix}` and `{$}` wildcards
+*/
