@@ -1079,3 +1079,7 @@ function removeTrailingSlash(value, basepath) {
 function exactPathTest(pathName1, pathName2, basepath) {
 	return removeTrailingSlash(pathName1, basepath) === removeTrailingSlash(pathName2, basepath);
 }
+/**
+* Resolve a destination path against a base, honoring trailing-slash policy
+* and supporting relative segments (`.`/`..`) and absolute `to` values.
+*/
