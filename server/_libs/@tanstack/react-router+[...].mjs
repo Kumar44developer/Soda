@@ -1117,3 +1117,7 @@ function resolvePath({ base, to, trailingSlash = "never", cache }) {
 	if (key && cache) cache.set(key, result);
 	return result;
 }
+/**
+* Create a pre-compiled decode config from allowed characters.
+* This should be called once at router initialization.
+*/
