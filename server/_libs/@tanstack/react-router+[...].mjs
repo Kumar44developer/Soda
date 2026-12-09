@@ -1054,3 +1054,7 @@ function joinPaths(paths) {
 function cleanPath(path) {
 	return path.replace(/\/{2,}/g, "/");
 }
+/** Trim leading slashes (except preserving root '/'). */
+function trimPathLeft(path) {
+	return path === "/" ? path : path.replace(/^\/{1,}/, "");
+}
