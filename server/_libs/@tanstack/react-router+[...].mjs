@@ -1121,3 +1121,9 @@ function resolvePath({ base, to, trailingSlash = "never", cache }) {
 * Create a pre-compiled decode config from allowed characters.
 * This should be called once at router initialization.
 */
+function compileDecodeCharMap(pathParamsAllowedCharacters) {
+	const charMap = new Map(pathParamsAllowedCharacters.map((char) => [encodeURIComponent(char), char]));
+	const pattern = Array.from(charMap.keys()).map((key) => key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+	const regex = new RegExp(pattern, "g");
+	return (encoded) => encoded.replace(regex, (match) => charMap.get(match) ?? match);
+}
