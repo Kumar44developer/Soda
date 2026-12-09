@@ -1022,3 +1022,11 @@ function segmentScore(partsLength, index) {
 function isPerfectStaticMatch(statics, partsLength) {
 	return statics === 2 ** (partsLength - 1) - 1;
 }
+function validateParseParams(path, parts, frame) {
+	let rawParams;
+	let state;
+	try {
+		[rawParams, state] = extractParams(path, parts, frame);
+	} catch {
+		return null;
+	}
