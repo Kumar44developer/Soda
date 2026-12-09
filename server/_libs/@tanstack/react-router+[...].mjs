@@ -1016,3 +1016,9 @@ function getNodeMatch(path, parts, segmentTree, fuzzy) {
 	}
 	return null;
 }
+function segmentScore(partsLength, index) {
+	return 2 ** (partsLength - index - 1);
+}
+function isPerfectStaticMatch(statics, partsLength) {
+	return statics === 2 ** (partsLength - 1) - 1;
+}
