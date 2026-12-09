@@ -1108,3 +1108,12 @@ function resolvePath({ base, to, trailingSlash = "never", cache }) {
 			else if (value === ".") {} else baseSegments.push(value);
 		}
 	}
+	if (baseSegments.length > 1) {
+		if (last(baseSegments) === "") {
+			if (trailingSlash === "never") baseSegments.pop();
+		} else if (trailingSlash === "always") baseSegments.push("");
+	}
+	const result = cleanPath(baseSegments.join("/")) || "/";
+	if (key && cache) cache.set(key, result);
+	return result;
+}
