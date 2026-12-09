@@ -1067,3 +1067,8 @@ function trimPathRight(path) {
 function trimPath(path) {
 	return trimPathRight(trimPathLeft(path));
 }
+/** Remove a trailing slash from value when appropriate for comparisons. */
+function removeTrailingSlash(value, basepath) {
+	if (value?.endsWith("/") && value !== "/" && value !== `${basepath}/`) return value.slice(0, -1);
+	return value;
+}
