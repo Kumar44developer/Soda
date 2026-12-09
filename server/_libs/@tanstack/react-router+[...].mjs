@@ -1058,3 +1058,8 @@ function cleanPath(path) {
 function trimPathLeft(path) {
 	return path === "/" ? path : path.replace(/^\/{1,}/, "");
 }
+/** Trim trailing slashes (except preserving root '/'). */
+function trimPathRight(path) {
+	const len = path.length;
+	return len > 1 && path[len - 1] === "/" ? path.replace(/\/{1,}$/, "") : path;
+}
