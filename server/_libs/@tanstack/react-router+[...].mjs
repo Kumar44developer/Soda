@@ -1197,3 +1197,8 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 	let cursor = 0;
 	let segment;
 	let joined = "";
+	while (cursor < length) {
+		const start = cursor;
+		segment = parseSegment(path, start, segment);
+		const end = segment[5];
+		cursor = end + 1;
