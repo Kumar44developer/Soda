@@ -1177,3 +1177,10 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 				}
 				const value = encodeParam("_splat", params, decoder);
 				joined += "/" + value;
+			} else {
+				const key = part.substring(1);
+				if (!isMissingParams && !(key in params)) isMissingParams = true;
+				usedParams[key] = params[key];
+				const value = encodeParam(key, params, decoder) ?? "undefined";
+				joined += "/" + value;
+			}
