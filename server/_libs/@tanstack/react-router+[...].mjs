@@ -1158,3 +1158,10 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 		const length = path.length;
 		let cursor = 0;
 		let joined = "";
+		while (cursor < length) {
+			while (cursor < length && path.charCodeAt(cursor) === 47) cursor++;
+			if (cursor >= length) break;
+			const start = cursor;
+			let end = path.indexOf("/", cursor);
+			if (end === -1) end = length;
+			cursor = end;
