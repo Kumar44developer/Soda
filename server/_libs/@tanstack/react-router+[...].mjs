@@ -1154,3 +1154,7 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 		usedParams,
 		isMissingParams
 	};
+	if (path.indexOf("{") === -1) {
+		const length = path.length;
+		let cursor = 0;
+		let joined = "";
