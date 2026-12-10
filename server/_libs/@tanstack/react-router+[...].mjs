@@ -1193,3 +1193,7 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			isMissingParams
 		};
 	}
+	const length = path.length;
+	let cursor = 0;
+	let segment;
+	let joined = "";
