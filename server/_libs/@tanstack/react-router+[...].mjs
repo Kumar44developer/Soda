@@ -1184,3 +1184,12 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 				const value = encodeParam(key, params, decoder) ?? "undefined";
 				joined += "/" + value;
 			}
+			else joined += "/" + part;
+		}
+		if (path.endsWith("/")) joined += "/";
+		return {
+			usedParams,
+			interpolatedPath: joined || "/",
+			isMissingParams
+		};
+	}
