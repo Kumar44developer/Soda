@@ -1149,3 +1149,8 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 		usedParams,
 		isMissingParams
 	};
+	if (!path.includes("$")) return {
+		interpolatedPath: path,
+		usedParams,
+		isMissingParams
+	};
