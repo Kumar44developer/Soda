@@ -1165,3 +1165,13 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			let end = path.indexOf("/", cursor);
 			if (end === -1) end = length;
 			cursor = end;
+			const part = path.substring(start, end);
+			if (!part) continue;
+			if (part.charCodeAt(0) === 36) if (part.length === 1) {
+				const splat = params._splat;
+				usedParams._splat = splat;
+				usedParams["*"] = splat;
+				if (!splat) {
+					isMissingParams = true;
+					continue;
+				}
