@@ -1208,3 +1208,7 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			joined += "/" + path.substring(start, end);
 			continue;
 		}
+		if (kind === 2) {
+			const splat = params._splat;
+			usedParams._splat = splat;
+			usedParams["*"] = splat;
