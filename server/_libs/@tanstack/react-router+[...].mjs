@@ -1228,3 +1228,8 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			if (!isMissingParams && !(key in params)) isMissingParams = true;
 			usedParams[key] = params[key];
 			const prefix = path.substring(start, segment[1]);
+			const suffix = path.substring(segment[4], end);
+			const value = encodeParam(key, params, decoder) ?? "undefined";
+			joined += "/" + prefix + value + suffix;
+			continue;
+		}
