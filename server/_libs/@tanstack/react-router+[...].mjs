@@ -1245,3 +1245,10 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			continue;
 		}
 	}
+	if (path.endsWith("/")) joined += "/";
+	return {
+		usedParams,
+		interpolatedPath: joined || "/",
+		isMissingParams
+	};
+}
