@@ -1202,3 +1202,9 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 		segment = parseSegment(path, start, segment);
 		const end = segment[5];
 		cursor = end + 1;
+		if (start === end) continue;
+		const kind = segment[0];
+		if (kind === 0) {
+			joined += "/" + path.substring(start, end);
+			continue;
+		}
