@@ -1233,3 +1233,7 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			joined += "/" + prefix + value + suffix;
 			continue;
 		}
+		if (kind === 3) {
+			const key = path.substring(segment[2], segment[3]);
+			const valueRaw = params[key];
+			if (valueRaw == null) continue;
