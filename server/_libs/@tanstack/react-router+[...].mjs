@@ -1262,3 +1262,12 @@ function encodePathParam(value, decoder) {
 function isNotFound(obj) {
 	return obj?.isNotFound === true;
 }
+//#endregion
+//#region node_modules/@tanstack/router-core/dist/esm/scroll-restoration.js
+function getSafeSessionStorage() {
+	try {
+		return sessionStorage;
+	} catch {
+		return;
+	}
+}
