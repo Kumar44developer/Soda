@@ -1252,3 +1252,7 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 		isMissingParams
 	};
 }
+function encodePathParam(value, decoder) {
+	const encoded = encodeURIComponent(value);
+	return decoder?.(encoded) ?? encoded;
+}
