@@ -1237,3 +1237,7 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			const key = path.substring(segment[2], segment[3]);
 			const valueRaw = params[key];
 			if (valueRaw == null) continue;
+			usedParams[key] = valueRaw;
+			const prefix = path.substring(start, segment[1]);
+			const suffix = path.substring(segment[4], end);
+			const value = encodeParam(key, params, decoder) ?? "";
