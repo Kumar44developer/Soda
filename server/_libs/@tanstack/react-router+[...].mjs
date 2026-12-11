@@ -1212,3 +1212,5 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 			const splat = params._splat;
 			usedParams._splat = splat;
 			usedParams["*"] = splat;
+			const prefix = path.substring(start, segment[1]);
+			const suffix = path.substring(segment[4], end);
