@@ -1219,3 +1219,7 @@ function interpolatePath({ path, params, decoder, ...rest }) {
 				if (prefix || suffix) joined += "/" + prefix + suffix;
 				continue;
 			}
+			const value = encodeParam("_splat", params, decoder);
+			joined += "/" + prefix + value + suffix;
+			continue;
+		}
