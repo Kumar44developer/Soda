@@ -1256,3 +1256,9 @@ function encodePathParam(value, decoder) {
 	const encoded = encodeURIComponent(value);
 	return decoder?.(encoded) ?? encoded;
 }
+//#endregion
+//#region node_modules/@tanstack/router-core/dist/esm/not-found.js
+/** Determine if a value is a TanStack Router not-found error. */
+function isNotFound(obj) {
+	return obj?.isNotFound === true;
+}
