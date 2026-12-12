@@ -1279,3 +1279,6 @@ getSafeSessionStorage();
 *
 * The `location.href` is used as a fallback to support the use case where the location state is not available like the initial render.
 */
+var defaultGetScrollRestorationKey = (location) => {
+	return location.state.__TSR_key || location.href;
+};
