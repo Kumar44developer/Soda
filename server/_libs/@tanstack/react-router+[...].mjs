@@ -1307,3 +1307,11 @@ var defaultGetScrollRestorationKey = (location) => {
 * // Expected output: "token=foo&key=value"
 * ```
 */
+function encode(obj, stringify = String) {
+	const result = new URLSearchParams();
+	for (const key in obj) {
+		const val = obj[key];
+		if (val !== void 0) result.set(key, stringify(val));
+	}
+	return result.toString();
+}
