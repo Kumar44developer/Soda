@@ -1323,3 +1323,9 @@ function encode(obj, stringify = String) {
 * // Example input: toValue("123")
 * // Expected output: 123
 */
+function toValue(str) {
+	if (!str) return "";
+	if (str === "false") return false;
+	if (str === "true") return true;
+	return +str * 0 === 0 && +str + "" === str ? +str : str;
+}
