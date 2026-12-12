@@ -1354,3 +1354,9 @@ function decode(str) {
 var defaultParseSearch = parseSearchWith(JSON.parse);
 /** Default `stringifySearch` using JSON.stringify for complex values. */
 var defaultStringifySearch = stringifySearchWith(JSON.stringify, JSON.parse);
+/**
+* Build a `parseSearch` function using a provided JSON-like parser.
+*
+* The returned function strips a leading `?`, decodes values, and attempts to
+* JSON-parse string values using the given `parser`.
+*
