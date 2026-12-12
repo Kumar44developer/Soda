@@ -1348,3 +1348,9 @@ function decode(str) {
 	}
 	return result;
 }
+//#endregion
+//#region node_modules/@tanstack/router-core/dist/esm/searchParams.js
+/** Default `parseSearch` that strips leading '?' and JSON-parses values. */
+var defaultParseSearch = parseSearchWith(JSON.parse);
+/** Default `stringifySearch` using JSON.stringify for complex values. */
+var defaultStringifySearch = stringifySearchWith(JSON.stringify, JSON.parse);
