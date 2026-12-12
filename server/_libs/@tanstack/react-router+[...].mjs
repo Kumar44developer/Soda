@@ -1296,3 +1296,14 @@ var defaultGetScrollRestorationKey = (location) => {
 * Update: this implementation has also been mangled to
 * fit exactly our use-case (single value per key in encoding).
 */
+/**
+* Encodes an object into a query string.
+* @param obj - The object to encode into a query string.
+* @param stringify - An optional custom stringify function.
+* @returns The encoded query string.
+* @example
+* ```
+* // Example input: encode({ token: 'foo', key: 'value' })
+* // Expected output: "token=foo&key=value"
+* ```
+*/
