@@ -1329,3 +1329,11 @@ function toValue(str) {
 	if (str === "true") return true;
 	return +str * 0 === 0 && +str + "" === str ? +str : str;
 }
+/**
+* Decodes a query string into an object.
+* @param str - The query string to decode.
+* @returns The decoded key-value pairs in an object format.
+* @example
+* // Example input: decode("token=foo&key=value")
+* // Expected output: { "token": "foo", "key": "value" }
+*/
