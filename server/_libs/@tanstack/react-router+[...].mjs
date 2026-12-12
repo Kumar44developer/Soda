@@ -1315,3 +1315,11 @@ function encode(obj, stringify = String) {
 	}
 	return result.toString();
 }
+/**
+* Converts a string value to its appropriate type (string, number, boolean).
+* @param mix - The string value to convert.
+* @returns The converted value.
+* @example
+* // Example input: toValue("123")
+* // Expected output: 123
+*/
