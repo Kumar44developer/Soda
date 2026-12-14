@@ -44,3 +44,8 @@ function safeStringify(value: unknown): string {
     return String(value);
   }
 }
+
+function isErrorLike(value: unknown): value is Error {
+  return value instanceof Error;
+}
+
