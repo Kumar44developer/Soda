@@ -3,3 +3,12 @@ type LovableErrorOptions = {
   handled?: boolean;
   severity?: "error" | "warning" | "info";
 };
+
+type LovableEvents = {
+  track?: (event: string, properties?: Record<string, unknown>) => string | null;
+  captureException?: (
+    error: unknown,
+    context?: Record<string, unknown>,
+    options?: LovableErrorOptions,
+  ) => void;
+};
