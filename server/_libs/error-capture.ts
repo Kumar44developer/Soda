@@ -23,3 +23,10 @@ export function describeError(error: unknown): string {
       parts.push(typeof current === "string" ? current : safeStringify(current));
       break;
     }
+    const label = depth === 0 ? "" : "caused by: ";
+    const status = describeStatus(current);
+    parts.push(`${label}${current.stack ?? `${current.name}: ${current.message}`}${status}`);
+    current = current.cause;
+  }
+  return parts.join("\n").slice(0, DESCRIPTION_LENGTH_LIMIT);
+}
