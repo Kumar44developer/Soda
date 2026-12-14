@@ -36,3 +36,11 @@ function describeStatus(error: Error): string {
   const value = status ?? statusCode;
   return typeof value === "number" ? ` (status ${value})` : "";
 }
+
+function safeStringify(value: unknown): string {
+  try {
+    return JSON.stringify(value) ?? String(value);
+  } catch {
+    return String(value);
+  }
+}
