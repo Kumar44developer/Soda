@@ -30,3 +30,9 @@ export function describeError(error: unknown): string {
   }
   return parts.join("\n").slice(0, DESCRIPTION_LENGTH_LIMIT);
 }
+
+function describeStatus(error: Error): string {
+  const { status, statusCode } = error as { status?: unknown; statusCode?: unknown };
+  const value = status ?? statusCode;
+  return typeof value === "number" ? ` (status ${value})` : "";
+}
