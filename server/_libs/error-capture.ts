@@ -76,3 +76,7 @@ export function consumeLastCapturedError(): unknown {
     lastCapturedError = undefined;
     return undefined;
   }
+  const { error } = lastCapturedError;
+  lastCapturedError = undefined;
+  return error;
+}
